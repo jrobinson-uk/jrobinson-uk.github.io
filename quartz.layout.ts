@@ -12,7 +12,13 @@ import * as Component from "./quartz/components"
  */
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [Component.PortfolioNav()],
+  header: [
+    // /card is a stub page for people who scanned a QR code: no menu, no footer.
+    Component.ConditionalRender({
+      component: Component.PortfolioNav(),
+      condition: (props) => props.fileData.slug !== "card",
+    }),
+  ],
   // Three page-specific lists, each rendered only where it belongs. Keeping them in
   // afterBody means they appear under whatever copy the Markdown file carries.
   afterBody: [
@@ -33,11 +39,14 @@ export const sharedPageComponents: SharedLayout = {
       },
     }),
   ],
-  footer: Component.PortfolioFooter({
-    links: {
-      GitHub: "https://github.com/jrobinson-uk",
-      LinkedIn: "https://www.linkedin.com/in/james-robinson-631467112/",
-    },
+  footer: Component.ConditionalRender({
+    component: Component.PortfolioFooter({
+      links: {
+        GitHub: "https://github.com/jrobinson-uk",
+        LinkedIn: "https://www.linkedin.com/in/james-robinson-631467112/",
+      },
+    }),
+    condition: (props) => props.fileData.slug !== "card",
   }),
 }
 
