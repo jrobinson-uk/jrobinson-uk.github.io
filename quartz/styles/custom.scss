@@ -238,17 +238,24 @@ body[data-slug="card"] {
     max-width: 34rem;
   }
 
+  // No footer rule, and none of Quartz's external-link arrows: the cards carry their own icons.
+  & footer,
+  & .external-icon {
+    display: none;
+  }
+
   & .article-title {
-    margin: 0 0 0.15em;
+    margin: 0 0 0.1em;
   }
 
   // Title and organisation sit directly under the name.
   & article > p:first-of-type {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1rem;
+    line-height: 1.35;
   }
 
-  // Photo on the left; business card and its save button stacked on the right,
-  // with the card level with the top of the photo.
+  // Photo on the left, stretched to the full height of the card and its button;
+  // business card and save button stacked on the right, card level with the photo's top.
   & article > p:has(picture, img) {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -257,7 +264,7 @@ body[data-slug="card"] {
     row-gap: 0.75rem;
     align-items: start;
     max-width: 34rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
 
     & picture,
     & img {
@@ -266,18 +273,21 @@ body[data-slug="card"] {
       max-width: 100%;
     }
 
-    // Square-ish headshot, trimmed a little on the right.
     & > picture:first-child {
       grid-column: 1;
       grid-row: 1 / span 2;
-    }
+      align-self: stretch;
+      position: relative;
+      min-height: 14rem;
 
-    & > picture:first-child img,
-    & > img:first-child {
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: left center;
-      border-radius: 12px;
+      & img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: left center;
+        border-radius: 12px;
+      }
     }
 
     & > a:not(.card-save) {
@@ -296,6 +306,40 @@ body[data-slug="card"] {
       grid-row: 2;
       align-self: start;
     }
+  }
+
+  // On phones the card goes full width underneath, so its small print stays readable.
+  @media (max-width: 34rem) {
+    & article > p:has(picture, img) {
+      grid-template-columns: 1fr 1.2fr;
+      grid-template-rows: auto auto;
+
+      & > picture:first-child {
+        grid-column: 1;
+        grid-row: 1;
+        aspect-ratio: 1;
+        min-height: 0;
+      }
+
+      & > .card-save {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      & > a:not(.card-save) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+  }
+
+  // Bio: quieter than the name, darker than before.
+  & article > p:has(picture, img) + p {
+    margin: 0 0 1.25rem;
+    color: var(--darkgray);
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 
   // Save-contact button.
@@ -326,26 +370,31 @@ body[data-slug="card"] {
     }
   }
 
-  // Link cards, each with its icon.
+  // Link cards, each with its icon on a tinted tile.
   & .card-links {
     display: grid;
-    gap: 0.75rem;
-    margin-bottom: 2.5rem;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
 
     & a {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
-      padding: 0.85rem 1.1rem;
+      gap: 0.85rem;
+      padding: 0.65rem 0.9rem;
       border: 1px solid var(--lightgray);
       border-radius: 10px;
       color: var(--dark);
+      line-height: 1.3;
       text-decoration: none;
 
       & .icon {
         flex: none;
-        width: 1.9rem;
-        height: 1.9rem;
+        box-sizing: content-box;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0.55rem;
+        border-radius: 10px;
+        background: var(--highlight);
         color: var(--secondary);
       }
 
@@ -355,11 +404,12 @@ body[data-slug="card"] {
 
       & strong {
         display: block;
+        font-size: 1rem;
       }
 
       & .txt > span {
         color: var(--gray);
-        font-size: 0.9375rem;
+        font-size: 0.875rem;
         overflow-wrap: anywhere;
       }
 
