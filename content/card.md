@@ -1,9 +1,11 @@
 ---
 title: James Robinson
 description: Contact card for James Robinson, Senior Learning Manager at the Raspberry Pi Foundation.
+aliases:
+  - c
 ---
 
-![James Robinson, smiling, holding a paper-and-straw structure up to his face.](assets/img/james-card.jpg) [![James Robinson's digital business card. Placeholder image.](assets/img/business-card.jpg) Get contact details](/assets/files/james-robinson.vcf)
+![James Robinson, smiling, holding a paper-and-straw structure up to his face.](assets/img/james-card.jpg) [![James Robinson's business card: Senior Learning Manager at the Raspberry Pi Foundation.](assets/img/business-card.png) Get contact details](/assets/files/james-robinson.vcf)
 
 **Senior Learning Manager**, Raspberry Pi Foundation
 
