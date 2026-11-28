@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Robinson;James;;;
+FN:James Robinson
+ORG:Raspberry Pi Foundation
+TITLE:Senior Learning Manager
+EMAIL;TYPE=WORK:james.robinson@raspberrypi.org
+URL:https://jrobinson-uk.github.io/
+URL:https://www.linkedin.com/in/james-robinson-631467112/
+URL:https://github.com/jrobinson-uk
+END:VCARD
