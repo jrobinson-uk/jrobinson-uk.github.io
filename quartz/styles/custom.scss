@@ -229,13 +229,29 @@ footer {
 
 // ---- /card: a one-screen contact stub ----
 
+// Only ever scroll up and down on this page.
+html:has(body[data-slug="card"]) {
+  overflow-x: hidden;
+}
+
 body[data-slug="card"] {
+  overflow-x: clip;
+
+  // The menu is hidden on this page, so drop its empty header and the space it leaves.
+  & header {
+    display: none;
+  }
+
   & .page {
+    box-sizing: border-box;
     max-width: 36rem;
+    padding-top: 1.5rem;
+    overflow-x: clip;
   }
 
   & article {
     max-width: 34rem;
+    min-width: 0;
   }
 
   // No footer rule, and none of Quartz's external-link arrows: the cards carry their own icons.
@@ -248,6 +264,10 @@ body[data-slug="card"] {
     margin: 0 0 0.1em;
   }
 
+  & article h1 {
+    margin-top: 0;
+  }
+
   // Title and organisation sit directly under the name.
   & article > p:first-of-type {
     margin: 0 0 1rem;
@@ -258,7 +278,7 @@ body[data-slug="card"] {
   // business card and save button stacked on the right, card level with the photo's top.
   & article > p:has(picture, img) {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     grid-template-rows: auto 1fr;
     column-gap: 1rem;
     row-gap: 0.75rem;
@@ -308,16 +328,16 @@ body[data-slug="card"] {
     }
   }
 
-  // On phones the card goes full width underneath, so its small print stays readable.
+  // On phones the card sits underneath at 80% width, so its small print stays readable.
   @media (max-width: 34rem) {
     & article > p:has(picture, img) {
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       grid-template-rows: auto auto;
 
       & > picture:first-child {
         grid-column: 1;
         grid-row: 1;
-        aspect-ratio: 1;
+        aspect-ratio: 4 / 5;
         min-height: 0;
       }
 
@@ -330,6 +350,8 @@ body[data-slug="card"] {
       & > a:not(.card-save) {
         grid-column: 1 / -1;
         grid-row: 2;
+        justify-self: center;
+        width: 80%;
       }
     }
   }
@@ -373,12 +395,14 @@ body[data-slug="card"] {
   // Link cards, each with its icon on a tinted tile.
   & .card-links {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     margin-bottom: 2rem;
 
     & a {
       display: flex;
       align-items: center;
+      min-width: 0;
       gap: 0.85rem;
       padding: 0.65rem 0.9rem;
       border: 1px solid var(--lightgray);
