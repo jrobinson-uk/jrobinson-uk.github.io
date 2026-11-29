@@ -242,6 +242,16 @@ body[data-slug="card"] {
     display: none;
   }
 
+  // The body grid adds padding on top of its 100% width; count it inside the width so
+  // the content stays centred instead of running to the right-hand edge.
+  & #quartz-body {
+    box-sizing: border-box;
+  }
+
+  & .center > hr {
+    display: none;
+  }
+
   & .page {
     box-sizing: border-box;
     max-width: 36rem;
@@ -344,7 +354,7 @@ body[data-slug="card"] {
       & > .card-save {
         grid-column: 2;
         grid-row: 1;
-        align-self: center;
+        align-self: start;
       }
 
       & > a:not(.card-save) {

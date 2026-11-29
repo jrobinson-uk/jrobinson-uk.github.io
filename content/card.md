@@ -7,7 +7,7 @@ aliases:
 
 **Senior Learning Manager**, Raspberry Pi Foundation
 
-![James Robinson, smiling, holding a paper-and-straw structure up to his face.](assets/img/james-card.jpg) [![James Robinson's business card: Senior Learning Manager at the Raspberry Pi Foundation.](assets/img/business-card.png)](/assets/files/james-robinson.vcf) <a class="card-save" href="/assets/files/james-robinson.vcf" download><strong>Save contact</strong><span>Adds my details to your phone</span></a>
+![James Robinson, smiling, holding a paper-and-straw structure up to his face.](assets/img/james-card.jpg) [![James Robinson's business card: Senior Learning Manager at the Raspberry Pi Foundation.](assets/img/business-card.png)](/assets/files/james-robinson.vcf) <a class="card-save" href="/assets/files/james-robinson.vcf" download><strong>Save contact</strong><span>Adds to your phone</span></a>
 
 I make things to find out whether an idea about learning holds up, and I write about the pedagogy that decides whether it does.
 
