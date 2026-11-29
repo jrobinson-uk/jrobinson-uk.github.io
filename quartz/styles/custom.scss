@@ -255,7 +255,7 @@ body[data-slug="card"] {
   & .page {
     box-sizing: border-box;
     max-width: 36rem;
-    padding-top: 0.5rem;
+    padding-top: 0;
     overflow-x: clip;
   }
 
@@ -283,6 +283,22 @@ body[data-slug="card"] {
 
   & article h1 {
     margin-top: 0;
+    line-height: 1.2;
+  }
+
+  // Role and organisation: one line with a comma on wide screens, two lines on phones.
+  & .card-br {
+    display: none;
+  }
+
+  @media (max-width: 34rem) {
+    & .card-sep {
+      display: none;
+    }
+
+    & .card-br {
+      display: inline;
+    }
   }
 
   // Title and organisation sit directly under the name.
@@ -366,11 +382,21 @@ body[data-slug="card"] {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       grid-template-rows: auto auto auto;
 
+      // Size the photo itself (not an absolutely placed fill) so the row grows to fit it
+      // and the save button never overlaps its bottom edge.
       & > picture:first-child {
         grid-column: 1;
         grid-row: 1;
-        aspect-ratio: 4 / 5;
+        align-self: start;
+        position: static;
         min-height: 0;
+
+        & img {
+          position: static;
+          inset: auto;
+          height: auto;
+          aspect-ratio: 4 / 5;
+        }
       }
 
       & > .card-bio {

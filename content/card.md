@@ -5,7 +5,7 @@ aliases:
   - c
 ---
 
-**Senior Learning Manager**, Raspberry&nbsp;Pi&nbsp;Foundation
+**Senior Learning Manager**<span class="card-sep">, </span><br class="card-br">Raspberry&nbsp;Pi&nbsp;Foundation
 
 ![James Robinson, smiling, holding a paper-and-straw structure up to his face.](assets/img/james-card.jpg) [![James Robinson's business card: Senior Learning Manager at the Raspberry Pi Foundation.](assets/img/business-card.png)](/assets/files/james-robinson.vcf) <a class="card-save" href="/assets/files/james-robinson.vcf" download><strong>Save contact</strong><span>Adds to your phone</span></a> <span class="card-bio">I make things to find out whether an idea about learning holds up, and I write about the pedagogy that decides whether it does.</span>
 
